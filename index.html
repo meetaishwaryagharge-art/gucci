@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUCCI — Official Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #000000;
+    --near-black: #0a0a0a;
+    --dark: #111111;
+    --charcoal: #1a1a1a;
+    --mid: #2a2a2a;
+    --border: #222222;
+    --muted: #444444;
+    --dim: #666666;
+    --light-dim: #888888;
+    --silver: #aaaaaa;
+    --white: #ffffff;
+    --off-white: #f5f5f0;
+    --gold: #b8a06a;
+    --gold-light: #d4bc8a;
+    --serif: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+    --sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ─── ANNOUNCEMENT BAR ─── */
+  .announcement-bar {
+    background: var(--black);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--silver);
+    text-transform: uppercase;
+    position: relative;
+    z-index: 100;
+  }
+  .announcement-bar a { color: var(--silver); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ─── TOP UTILITY BAR ─── */
+  .utility-bar {
+    background: var(--black);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 38px;
+    position: relative;
+    z-index: 200;
+  }
+  .utility-left, .utility-right {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+  .utility-bar a {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--silver);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .utility-bar a:hover { color: var(--white); }
+  .utility-center {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--dim);
+    text-transform: uppercase;
+  }
+
+  /* ─── MAIN NAV ─── */
+  .main-nav {
+    background: var(--black);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    height: 64px;
+    padding: 0 40px;
+    gap: 0;
+  }
+  .nav-left, .nav-right {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    flex: 1;
+  }
+  .nav-right { justify-content: flex-end; }
+  .nav-link {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    padding: 4px 0;
+    position: relative;
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-link:hover::after { width: 100%; }
+  .nav-link:hover { color: var(--silver); }
+
+  .nav-logo {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 48px;
+  }
+  .logo-text {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: 0.32em;
+    color: var(--white);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .logo-sub {
+    font-size: 7px;
+    letter-spacing: 0.28em;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .nav-icon {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-icon:hover { color: var(--silver); }
+  .nav-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.2; }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    overflow: hidden;
+    background: var(--black);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #0d0d0d 0%, #000 40%, #080808 100%);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero-panel {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-panel-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.45) contrast(1.05);
+    transition: transform 8s ease, filter 0.6s;
+  }
+  .hero-panel:hover .hero-panel-img { transform: scale(1.03); filter: brightness(0.55) contrast(1.05); }
+  .hero-panel-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%);
+  }
+  .hero-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 1s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(52px, 7vw, 100px);
+    font-weight: 300;
+    letter-spacing: 0.22em;
+    line-height: 0.92;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 28px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s 0.55s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-weight: 300;
+    display: block;
+    font-size: 0.85em;
+    letter-spacing: 0.14em;
+    color: var(--gold-light);
+  }
+  .hero-subtitle {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--silver);
+    text-transform: uppercase;
+    margin-bottom: 44px;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 1s 0.75s forwards;
+  }
+  .hero-cta-group {
+    display: flex;
+    gap: 20px;
+    pointer-events: all;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 1s 0.95s forwards;
+  }
+  .btn-primary {
+    background: var(--white);
+    color: var(--black);
+    border: none;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold); color: var(--black); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.4);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.25s, color 0.25s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--white); }
+
+  .hero-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent 0%, rgba(184,160,106,0.5) 30%, rgba(184,160,106,0.5) 70%, transparent 100%);
+    z-index: 5;
+  }
+  .hero-label-left, .hero-label-right {
+    position: absolute;
+    bottom: 48px;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--silver);
+    z-index: 10;
+    pointer-events: none;
+  }
+  .hero-label-left { left: 40px; }
+  .hero-label-right { right: 40px; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SCROLLING TICKER ─── */
+  .ticker-wrap {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    padding: 14px 0;
+  }
+  .ticker-track {
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-item {
+    font-size: 9px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--dim);
+    padding: 0 48px;
+    flex-shrink: 0;
+  }
+  .ticker-sep {
+    color: var(--gold);
+    padding: 0;
+    font-size: 8px;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    text-align: center;
+    padding: 80px 40px 48px;
+  }
+  .section-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--gold-light);
+    font-weight: 300;
+  }
+  .section-rule {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 24px auto 0;
+  }
+
+  /* ─── CATEGORY GRID ─── */
+  .category-section {
+    padding: 0 40px 80px;
+  }
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+  .cat-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    background: var(--charcoal);
+    cursor: pointer;
+  }
+  .cat-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.5);
+    transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.4s;
+  }
+  .cat-card:hover .cat-img { transform: scale(1.06); filter: brightness(0.65); }
+  .cat-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 60%);
+  }
+  .cat-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 32px 28px;
+  }
+  .cat-label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .cat-name {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .cat-link {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--silver);
+    text-decoration: none;
+    border-bottom: 1px solid var(--muted);
+    padding-bottom: 3px;
+    transition: color 0.2s, border-color 0.2s;
+    display: inline-block;
+    transform: translateY(8px);
+    opacity: 0;
+    transition: transform 0.4s, opacity 0.4s, color 0.2s, border-color 0.2s;
+  }
+  .cat-card:hover .cat-link { transform: translateY(0); opacity: 1; }
+  .cat-link:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* ─── EDITORIAL FEATURE ─── */
+  .editorial-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .editorial-media {
+    position: relative;
+    overflow: hidden;
+    background: var(--dark);
+  }
+  .editorial-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6) contrast(1.05);
+    transition: transform 8s ease;
+  }
+  .editorial-section:hover .editorial-img { transform: scale(1.04); }
+  .editorial-text {
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 72px;
+  }
+  .editorial-kicker {
+    font-size: 9px;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .editorial-headline {
+    font-family: var(--serif);
+    font-size: clamp(36px, 3.5vw, 60px);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    line-height: 1.08;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    color: var(--white);
+  }
+  .editorial-headline em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .editorial-body {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--light-dim);
+    margin-bottom: 40px;
+    max-width: 380px;
+    letter-spacing: 0.02em;
+  }
+  .editorial-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    transition: gap 0.3s, color 0.2s;
+  }
+  .editorial-cta:hover { gap: 20px; color: var(--gold); }
+  .editorial-cta-line {
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .editorial-cta:hover .editorial-cta-line { width: 48px; }
+
+  /* ─── FEATURED PRODUCTS ─── */
+  .products-section { padding: 0 40px 80px; }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .product-card {
+    position: relative;
+    background: var(--near-black);
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .product-img-wrap {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: var(--charcoal);
+  }
+  .product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.85);
+    transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.4s;
+  }
+  .product-card:hover .product-img { transform: scale(1.05); filter: brightness(0.95); }
+  .product-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 8px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    padding: 5px 12px;
+    z-index: 2;
+  }
+  .product-wish {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 2;
+  }
+  .product-card:hover .product-wish { opacity: 1; }
+  .product-wish svg { width: 18px; height: 18px; stroke: var(--white); fill: none; stroke-width: 1.2; }
+  .product-info {
+    padding: 20px 0 28px;
+    border-top: 1px solid var(--border);
+  }
+  .product-collection {
+    font-size: 8px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .product-name {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .product-desc {
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .product-price {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: var(--silver);
+  }
+
+  /* ─── FULL-WIDTH BANNER ─── */
+  .banner-section {
+    position: relative;
+    height: 70vh;
+    min-height: 500px;
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .banner-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.35);
+  }
+  .banner-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(184,160,106,0.5) 60px, rgba(184,160,106,0.5) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(184,160,106,0.5) 60px, rgba(184,160,106,0.5) 61px);
+    z-index: 1;
+  }
+  .banner-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+  }
+  .banner-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.44em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .banner-title {
+    font-family: var(--serif);
+    font-size: clamp(44px, 6vw, 90px);
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 32px;
+    max-width: 900px;
+  }
+  .banner-title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold-light);
+    display: block;
+  }
+  .banner-sub {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--silver);
+    text-transform: uppercase;
+    margin-bottom: 44px;
+  }
+
+  /* ─── COLLECTIONS ROW ─── */
+  .collections-section { padding: 0 40px 80px; }
+  .collections-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2px;
+  }
+  .coll-card {
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    background: var(--charcoal);
+  }
+  .coll-img-wrap {
+    aspect-ratio: 2/3;
+    overflow: hidden;
+  }
+  .coll-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.5) contrast(1.05);
+    transition: transform 0.6s ease, filter 0.4s;
+  }
+  .coll-card:hover .coll-img { transform: scale(1.08); filter: brightness(0.65) contrast(1.05); }
+  .coll-info {
+    padding: 16px 0 0;
+    border-top: 1px solid var(--border);
+  }
+  .coll-name {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .coll-count {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  /* ─── EDITORIAL 2-UP ─── */
+  .editorial-twoUp {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    padding: 0 40px 80px;
+  }
+  .edit-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--charcoal);
+    cursor: pointer;
+  }
+  .edit-card-img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    filter: brightness(0.5);
+    transition: transform 0.7s ease, filter 0.4s;
+  }
+  .edit-card:hover .edit-card-img { transform: scale(1.04); filter: brightness(0.65); }
+  .edit-card-body {
+    padding: 28px 32px 36px;
+    background: var(--near-black);
+    border-top: 1px solid var(--border);
+  }
+  .edit-tag {
+    font-size: 8px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .edit-title {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .edit-title em { font-style: italic; color: var(--gold-light); }
+  .edit-copy {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--light-dim);
+    letter-spacing: 0.02em;
+    margin-bottom: 20px;
+  }
+  .edit-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 9px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--silver);
+    text-decoration: none;
+    transition: gap 0.3s, color 0.2s;
+  }
+  .edit-arrow:hover { gap: 18px; color: var(--gold); }
+  .edit-arrow-line { width: 24px; height: 1px; background: currentColor; }
+
+  /* ─── GG MONOGRAM STRIP ─── */
+  .monogram-strip {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    background: var(--near-black);
+  }
+  .monogram-item {
+    text-align: center;
+  }
+  .mono-icon {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .mono-label {
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .mono-divider {
+    width: 1px;
+    height: 48px;
+    background: var(--border);
+  }
+
+  /* ─── SERVICES ─── */
+  .services-section {
+    padding: 80px 40px;
+    background: var(--black);
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    border: 1px solid var(--border);
+    margin-top: 48px;
+  }
+  .service-item {
+    padding: 48px 40px;
+    border-right: 1px solid var(--border);
+    background: var(--black);
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  .service-item:last-child { border-right: none; }
+  .service-item:hover { background: var(--near-black); }
+  .service-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 24px;
+    color: var(--gold);
+  }
+  .service-icon svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1; }
+  .service-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+  .service-desc {
+    font-size: 12px;
+    line-height: 1.75;
+    color: var(--dim);
+    letter-spacing: 0.03em;
+    margin-bottom: 24px;
+  }
+  .service-link {
+    font-size: 9px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--silver);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 3px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .service-link:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* ─── NEWSLETTER ─── */
+  .newsletter-section {
+    background: var(--near-black);
+    border-top: 1px solid var(--border);
+    padding: 80px 40px;
+    text-align: center;
+  }
+  .newsletter-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .newsletter-sub {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 0;
+    max-width: 480px;
+    margin: 0 auto 20px;
+  }
+  .newsletter-input {
+    flex: 1;
+    background: var(--black);
+    border: 1px solid var(--border);
+    border-right: none;
+    color: var(--white);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding: 14px 20px;
+    outline: none;
+    font-family: var(--sans);
+    font-weight: 300;
+    transition: border-color 0.2s;
+  }
+  .newsletter-input::placeholder { color: var(--muted); }
+  .newsletter-input:focus { border-color: var(--gold); }
+  .newsletter-btn {
+    background: var(--white);
+    color: var(--black);
+    border: none;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    cursor: pointer;
+    font-family: var(--sans);
+    font-weight: 400;
+    transition: background 0.25s;
+  }
+  .newsletter-btn:hover { background: var(--gold); }
+  .newsletter-note {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    padding: 64px 40px 40px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 40px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--border);
+  }
+  .footer-col-title {
+    font-size: 9px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a {
+    font-size: 11px;
+    color: var(--dim);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+    line-height: 1.5;
+  }
+  .footer-links a:hover { color: var(--silver); }
+  .footer-social {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .social-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .social-icon:hover { border-color: var(--gold); }
+  .social-icon svg { width: 14px; height: 14px; stroke: var(--dim); fill: none; stroke-width: 1.5; }
+  .social-icon:hover svg { stroke: var(--gold); }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 32px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .footer-legal {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+  .footer-legal a { color: var(--muted); text-decoration: none; }
+  .footer-legal a:hover { color: var(--silver); }
+  .footer-country {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--dim);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .footer-country:hover { color: var(--silver); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1200px) {
+    .collections-row { grid-template-columns: repeat(3, 1fr); }
+    .footer-top { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .main-nav { padding: 0 20px; }
+    .nav-left, .nav-right { display: none; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-panel:nth-child(2) { display: none; }
+    .hero-divider { display: none; }
+    .hero-label-left, .hero-label-right { display: none; }
+    .category-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .editorial-section { grid-template-columns: 1fr; }
+    .editorial-text { padding: 48px 32px; }
+    .collections-row { grid-template-columns: repeat(2, 1fr); }
+    .editorial-twoUp { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .footer-top { grid-template-columns: repeat(2, 1fr); }
+    .monogram-strip { gap: 32px; }
+    .utility-bar { padding: 0 20px; }
+    .category-section, .collections-section, .editorial-twoUp, .products-section { padding-left: 20px; padding-right: 20px; }
+  }
+
+  /* ─── DROPDOWN NAV ─── */
+  .nav-link-wrap { position: relative; }
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--black);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--gold);
+    min-width: 160px;
+    padding: 16px 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+    z-index: 1000;
+  }
+  .nav-link-wrap:hover .dropdown { opacity: 1; pointer-events: all; }
+  .dropdown a {
+    display: block;
+    padding: 9px 24px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--silver);
+    text-decoration: none;
+    transition: color 0.2s, padding-left 0.2s;
+  }
+  .dropdown a:hover { color: var(--white); padding-left: 32px; }
+
+  /* Noise texture overlay */
+  .noise::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+  }
+</style>
+</head>
+<body>
+
+<div class="announcement-bar">
+  Complimentary shipping and returns on all orders — <a href="#">Learn more</a>
+</div>
+
+<div class="utility-bar">
+  <div class="utility-left">
+    <a href="#">Find a Store</a>
+    <a href="#">Gucci Osteria</a>
+    <a href="#">Gift Guide</a>
+  </div>
+  <div class="utility-center">Free Engraving · Gift Wrapping Available</div>
+  <div class="utility-right">
+    <a href="#">CA — English</a>
+    <a href="#">Sign In</a>
+  </div>
+</div>
+
+<nav class="main-nav">
+  <div class="nav-left">
+    <div class="nav-link-wrap">
+      <a href="#" class="nav-link">Women</a>
+      <div class="dropdown">
+        <a href="#">New Arrivals</a>
+        <a href="#">Bags</a>
+        <a href="#">Shoes</a>
+        <a href="#">Ready-to-Wear</a>
+        <a href="#">Jewellery</a>
+        <a href="#">Watches</a>
+        <a href="#">Accessories</a>
+        <a href="#">Beauty</a>
+      </div>
+    </div>
+    <div class="nav-link-wrap">
+      <a href="#" class="nav-link">Men</a>
+      <div class="dropdown">
+        <a href="#">New Arrivals</a>
+        <a href="#">Bags</a>
+        <a href="#">Shoes</a>
+        <a href="#">Ready-to-Wear</a>
+        <a href="#">Jewellery</a>
+        <a href="#">Watches</a>
+        <a href="#">Accessories</a>
+      </div>
+    </div>
+    <div class="nav-link-wrap">
+      <a href="#" class="nav-link">Children</a>
+      <div class="dropdown">
+        <a href="#">Boys</a>
+        <a href="#">Girls</a>
+        <a href="#">Baby</a>
+        <a href="#">Accessories</a>
+      </div>
+    </div>
+    <a href="#" class="nav-link">Beauty</a>
+    <a href="#" class="nav-link">Home</a>
+  </div>
+
+  <div class="nav-logo">
+    <div class="logo-text">Gucci</div>
+    <div class="logo-sub">Est. 1921 — Florence</div>
+  </div>
+
+  <div class="nav-right">
+    <a href="#" class="nav-link">Stories</a>
+    <a href="#" class="nav-link">Runway</a>
+    <a href="#" class="nav-link">Gifts</a>
+    <a href="#" class="nav-icon">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </a>
+    <a href="#" class="nav-icon">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </a>
+    <a href="#" class="nav-icon">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </a>
+    <a href="#" class="nav-icon">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>0</span>
+    </a>
+  </div>
+</nav>
+
+<section class="hero noise">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div class="hero-panel">
+      <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=800&auto=format&fit=crop" alt="Gucci Women Editorial Campaign" class="hero-panel-img">
+      <div class="hero-panel-overlay"></div>
+    </div>
+    <div class="hero-panel">
+      <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?q=80&w=800&auto=format&fit=crop" alt="Gucci Men Editorial Campaign" class="hero-panel-img">
+      <div class="hero-panel-overlay"></div>
+    </div>
+  </div>
+  <div class="hero-divider"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Spring · Summer 2025</div>
+    <div class="hero-title">
+      The New<br>
+      <em>Gucci Collection</em>
+    </div>
+    <div class="hero-subtitle">Artisan Luxury from Florence</div>
+    <div class="hero-cta-group">
+      <a href="#" class="btn-primary">Shop Women</a>
+      <a href="#" class="btn-outline">Shop Men</a>
+    </div>
+  </div>
+  <div class="hero-label-left">Women's Collection</div>
+  <div class="hero-label-right">Men's Collection</div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">New Arrivals</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Gucci Horsebit 1955</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Dionysus Collection</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">GG Marmont</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Bamboo 1947</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">The Gucci Sneakers</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Gifting & Personalisation</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Exclusive to Gucci.com</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">New Arrivals</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Gucci Horsebit 1955</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Dionysus Collection</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">GG Marmont</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Bamboo 1947</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">The Gucci Sneakers</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Gifting & Personalisation</span>
+    <span class="ticker-item ticker-sep">◆</span>
+    <span class="ticker-item">Exclusive to Gucci.com</span>
+    <span class="ticker-item ticker-sep">◆</span>
+  </div>
+</div>
+
+<div class="section-header">
+  <span class="section-eyebrow">Explore the House</span>
+  <h2 class="section-title">Shop by <em>Category</em></h2>
+  <div class="section-rule"></div>
+</div>
+<section class="category-section">
+  <div class="category-grid">
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=600&auto=format&fit=crop" alt="Women Category" class="cat-img">
+      <div class="cat-overlay"></div>
+      <div class="cat-content">
+        <span class="cat-label">Shop Now</span>
+        <div class="cat-name">Women</div>
+        <a href="#" class="cat-link">Explore Collection →</a>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=600&auto=format&fit=crop" alt="Men Category" class="cat-img">
+      <div class="cat-overlay"></div>
+      <div class="cat-content">
+        <span class="cat-label">Shop Now</span>
+        <div class="cat-name">Men</div>
+        <a href="#" class="cat-link">Explore Collection →</a>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=600&auto=format&fit=crop" alt="Bags Category" class="cat-img">
+      <div class="cat-overlay"></div>
+      <div class="cat-content">
+        <span class="cat-label">Iconic Styles</span>
+        <div class="cat-name">Bags</div>
+        <a href="#" class="cat-link">Explore Collection →</a>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?q=80&w=600&auto=format&fit=crop" alt="Shoes Category" class="cat-img">
+      <div class="cat-overlay"></div>
+      <div class="cat-content">
+        <span class="cat-label">New Season</span>
+        <div class="cat-name">Shoes</div>
+        <a href="#" class="cat-link">Explore Collection →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="editorial-section">
+  <div class="editorial-media">
+    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1000&auto=format&fit=crop" alt="Italian Craft Editorial Feature" class="editorial-img">
+  </div>
+  <div class="editorial-text">
+    <div class="editorial-kicker">Spring · Summer 2025 Campaign</div>
+    <h2 class="editorial-headline">The Art of<br><em>Italian Craft</em></h2>
+    <p class="editorial-body">Demna's debut collection for Gucci reimagines the house's Florentine heritage through a lens of contemporary precision. Each piece tells the story of hands that have shaped leather, silk, and gold since 1921.</p>
+    <a href="#" class="editorial-cta">
+      <span class="editorial-cta-line"></span>
+      Discover the Collection
+    </a>
+  </div>
+</section>
+
+<div class="section-header">
+  <span class="section-eyebrow">The Edit</span>
+  <h2 class="section-title">Featured <em>Pieces</em></h2>
+  <div class="section-rule"></div>
+</div>
+<section class="products-section">
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1547949003-9792a18a2601?q=80&w=600&auto=format&fit=crop" alt="GG Marmont Small Shoulder Bag" class="product-img">
+        <div class="product-badge">New Arrival</div>
+        <div class="product-wish">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-collection">GG Marmont</div>
+        <div class="product-name">Small Shoulder Bag</div>
+        <div class="product-desc">Black quilted leather with Double G hardware</div>
+        <div class="product-price">CAD $2,150</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?q=80&w=600&auto=format&fit=crop" alt="Horsebit 1953 Leather Loafer" class="product-img">
+        <div class="product-wish">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-collection">Horsebit 1953</div>
+        <div class="product-name">Leather Loafer</div>
+        <div class="product-desc">Black leather with gold-toned horsebit detail</div>
+        <div class="product-price">CAD $1,450</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1624222247344-550fb8ef986d?q=80&w=600&auto=format&fit=crop" alt="GG Buckle Leather Belt" class="product-img">
+        <div class="product-badge">Bestseller</div>
+        <div class="product-wish">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-collection">GG Buckle</div>
+        <div class="product-name">Leather Belt</div>
+        <div class="product-desc">Black leather with Interlocking G buckle</div>
+        <div class="product-price">CAD $540</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="banner-section">
+  <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200&auto=format&fit=crop" alt="Gucci Gifting Holiday Concept" class="banner-bg-img">
+  <div class="banner-pattern"></div>
+  <div class="banner-content">
+    <div class="banner-eyebrow">Gucci Gifting · 2025</div>
+    <h2 class="banner-title">
+      The Gift of<br>
+      <em>Italian Luxury</em>
+    </h2>
+    <div class="banner-sub">Personalisation & Gift Wrapping Available</div>
+    <div class="hero-cta-group">
+      <a href="#" class="btn-primary">Explore Gifts</a>
+      <a href="#" class="btn-outline">Personalise</a>
+    </div>
+  </div>
+</section>
+
+<div class="section-header">
+  <span class="section-eyebrow">New Season</span>
+  <h2 class="section-title">Shop by <em>Line</em></h2>
+  <div class="section-rule"></div>
+</div>
+<section class="collections-section">
+  <div class="collections-row">
+    <div class="coll-card">
+      <div class="coll-img-wrap">
+        <img src="https://images.unsplash.com/photo-1566150905458-1bf1fc15a490?q=80&w=400&auto=format&fit=crop" alt="GG Marmont Line" class="coll-img">
+      </div>
+      <div class="coll-info">
+        <div class="coll-name">GG Marmont</div>
+        <div class="coll-count">48 Pieces</div>
+      </div>
+    </div>
+    <div class="coll-card">
+      <div class="coll-img-wrap">
+        <img src="https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?q=80&w=400&auto=format&fit=crop" alt="Dionysus Line" class="coll-img">
+      </div>
+      <div class="coll-info">
+        <div class="coll-name">Dionysus</div>
+        <div class="coll-count">36 Pieces</div>
+      </div>
+    </div>
+    <div class="coll-card">
+      <div class="coll-img-wrap">
+        <img src="https://images.unsplash.com/photo-1594223274512-ad4803739b7c?q=80&w=400&auto=format&fit=crop" alt="Bamboo 1947 Line" class="coll-img">
+      </div>
+      <div class="coll-info">
+        <div class="coll-name">Bamboo 1947</div>
+        <div class="coll-count">22 Pieces</div>
+      </div>
+    </div>
+    <div class="coll-card">
+      <div class="coll-img-wrap">
+        <img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?q=80&w=400&auto=format&fit=crop" alt="Horsebit 1955 Line" class="coll-img">
+      </div>
+      <div class="coll-info">
+        <div class="coll-name">Horsebit 1955</div>
+        <div class="coll-count">41 Pieces</div>
+      </div>
+    </div>
+    <div class="coll-card">
+      <div class="coll-img-wrap">
+        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=400&auto=format&fit=crop" alt="Ophidia Line" class="coll-img">
+      </div>
+      <div class="coll-info">
+        <div class="coll-name">Ophidia</div>
+        <div class="coll-count">29 Pieces</div>
+      </div>
+    </div>
+    <div class="coll-card">
+      <div class="coll-img-wrap">
+        <img src="https://images.unsplash.com/photo-1611085583191-a3b1a30a5a40?q=80&w=400&auto=format&fit=crop" alt="Jackie 1961 Line" class="coll-img">
+      </div>
+      <div class="coll-info">
+        <div class="coll-name">Jackie 1961</div>
+        <div class="coll-count">18 Pieces</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="editorial-twoUp">
+  <div class="edit-card">
+    <img src="https://images.unsplash.com/photo-1464490826362-59825a4f51df?q=80&w=800&auto=format&fit=crop" alt="Craftsmanship from Florence" class="edit-card-img">
+    <div class="edit-card-body">
+      <span class="edit-tag">Stories · Heritage</span>
+      <h3 class="edit-title">Craftsmanship<br>from <em>Florence</em></h3>
+      <p class="edit-copy">A century of artisanal mastery distilled into every stitch, clasp, and contour. The Florentine workshops remain the beating heart of the House.</p>
+      <a href="#" class="edit-arrow"><span class="edit-arrow-line"></span>Read More</a>
+    </div>
+  </div>
+  <div class="edit-card">
+    <img src="https://images.unsplash.com/photo-1509319117193-57bab727e09d?q=80&w=800&auto=format&fit=crop" alt="The New Gucci Runway" class="edit-card-img">
+    <div class="edit-card-body">
+      <span class="edit-tag">Runway · SS2025</span>
+      <h3 class="edit-title">The New<br><em>Gucci Runway</em></h3>
+      <p class="edit-copy">Demna's debut season charts a new course for the House — a deliberate dialogue between Gucci's past and an uncompromising future vision.</p>
+      <a href="#" class="edit-arrow"><span class="edit-arrow-line"></span>Watch Now</a>
+    </div>
+  </div>
+</section>
+
+<div class="monogram-strip">
+  <div class="monogram-item">
+    <div class="mono-icon">GG</div>
+    <div class="mono-label">Est. 1921</div>
+  </div>
+  <div class="mono-divider"></div>
+  <div class="monogram-item">
+    <div class="mono-icon" style="font-size:36px;">✦</div>
+    <div class="mono-label">Florence</div>
+  </div>
+  <div class="mono-divider"></div>
+  <div class="monogram-item">
+    <div class="mono-icon" style="font-size:36px;">◈</div>
+    <div class="mono-label">Artisanal</div>
+  </div>
+  <div class="mono-divider"></div>
+  <div class="monogram-item">
+    <div class="mono-icon" style="font-size:36px;">◉</div>
+    <div class="mono-label">Italian Craft</div>
+  </div>
+  <div class="mono-divider"></div>
+  <div class="monogram-item">
+    <div class="mono-icon" style="font-size:32px;font-family:Georgia;">635</div>
+    <div class="mono-label">Stores Worldwide</div>
+  </div>
+</div>
+
+<section class="services-section">
+  <div class="section-header" style="padding-top:0">
+    <span class="section-eyebrow">Client Services</span>
+    <h2 class="section-title">The Gucci <em>Experience</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-item">
+      <div class="service-icon">
+        <svg viewBox="0 0 40 40">
+          <path d="M20 4 L24 14 L36 14 L26 21 L30 33 L20 26 L10 33 L14 21 L4 14 L16 14 Z"/>
+        </svg>
+      </div>
+      <div class="service-name">Gift Wrapping</div>
+      <p class="service-desc">Each Gucci order arrives in the iconic black and gold packaging, sealed with a ribbon. Complimentary gift wrapping is available on all orders.</p>
+      <a href="#" class="service-link">Learn More</a>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">
+        <svg viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="16"/>
+          <path d="M20 4 L20 20 L28 28"/>
+        </svg>
+      </div>
+      <div class="service-name">Personalisation</div>
+      <p class="service-desc">Add a personal touch to select Gucci pieces with monogramming, hot stamping, and embroidery services available in store and online.</p>
+      <a href="#" class="service-link">Explore</a>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">
+        <svg viewBox="0 0 40 40">
+          <rect x="6" y="10" width="28" height="20" rx="2"/>
+          <path d="M6 16 L20 24 L34 16"/>
+        </svg>
+      </div>
+      <div class="service-name">Client Advisors</div>
+      <p class="service-desc">Connect with a dedicated Gucci Client Advisor via phone, email, or live chat. Personal shopping assistance is available seven days a week.</p>
+      <a href="#" class="service-link">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter-section">
+  <div class="newsletter-title">Stay in the World of Gucci</div>
+  <div class="newsletter-sub">New Collections · Exclusive Events · Private Access</div>
+  <div class="newsletter-form">
+    <input class="newsletter-input" type="email" placeholder="Your email address">
+    <button class="newsletter-btn">Subscribe</button>
+  </div>
+  <div class="newsletter-note">By subscribing you agree to receive Gucci marketing communications. Privacy Policy applies.</div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-col-title">Customer Service</div>
+      <ul class="footer-links">
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Find a Store</a></li>
+        <li><a href="#">Shipping Information</a></li>
+        <li><a href="#">Returns & Exchanges</a></li>
+        <li><a href="#">Order Tracking</a></li>
+        <li><a href="#">Product Care</a></li>
+        <li><a href="#">Size Guide</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">The House</div>
+      <ul class="footer-links">
+        <li><a href="#">About Gucci</a></li>
+        <li><a href="#">Gucci Stories</a></li>
+        <li><a href="#">Runway</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Gucci Equilibrium</a></li>
+        <li><a href="#">Gucci Osteria</a></li>
+        <li><a href="#">Gucci Garden</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Personalisation</a></li>
+        <li><a href="#">Gift Wrapping</a></li>
+        <li><a href="#">Gucci App</a></li>
+        <li><a href="#">Virtual Try-On</a></li>
+        <li><a href="#">Repairs</a></li>
+        <li><a href="#">Restorations</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Legal</div>
+      <ul class="footer-links">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Accessibility</a></li>
+        <li><a href="#">Do Not Sell My Info</a></li>
+        <li><a href="#">Modern Slavery Act</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Follow Gucci</div>
+      <div class="footer-social">
+        <div class="social-icon" title="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="social-icon" title="Pinterest">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.03-2.83.19-.78 1.26-5.33 1.26-5.33s-.32-.64-.32-1.59c0-1.49.86-2.61 1.94-2.61.91 0 1.36.69 1.36 1.51 0 .92-.58 2.29-.89 3.57-.25 1.07.53 1.94 1.57 1.94 1.88 0 3.15-2.4 3.15-5.24 0-2.17-1.47-3.69-3.57-3.69-2.43 0-3.86 1.82-3.86 3.71 0 .73.28 1.52.63 1.95.07.09.08.17.06.26l-.24.96c-.04.15-.13.19-.29.11-1.08-.5-1.75-2.09-1.75-3.36 0-2.73 1.98-5.24 5.71-5.24 3 0 5.33 2.14 5.33 4.99 0 2.98-1.88 5.37-4.48 5.37-.88 0-1.7-.46-1.98-1l-.54 2.01c-.2.75-.72 1.69-1.07 2.26.81.25 1.66.38 2.54.38 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+        </div>
+        <div class="social-icon" title="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </div>
+        <div class="social-icon" title="X / Twitter">
+          <svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        </div>
+      </div>
+      <div style="margin-top: 28px;">
+        <div class="footer-col-title">Download the App</div>
+        <ul class="footer-links">
+          <li><a href="#">iOS App Store</a></li>
+          <li><a href="#">Google Play</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-logo">Gucci</div>
+    <div class="footer-legal">
+      © 2025 Guccio Gucci S.p.A. — All rights reserved.<br>
+      <a href="#">Privacy</a> · <a href="#">Cookies</a> · <a href="#">Terms</a>
+    </div>
+    <div class="footer-country">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      Canada — EN
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
